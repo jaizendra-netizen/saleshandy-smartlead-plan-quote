@@ -1,0 +1,10 @@
+{
+  "name": "saleshandy-smartlead-plan-quote",
+  "description": "PHP CLI: cheapest Saleshandy plan beside Smartlead for your sends, prospects, API, webhooks, client workspaces and lead data, from the published rules on the OneGTMLab comparison page.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}
