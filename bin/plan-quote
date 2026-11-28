@@ -1,0 +1,25 @@
+#!/usr/bin/env php
+<?php
+declare(strict_types=1);
+
+require __DIR__ . '/../src/Quote.php';
+
+use OneGtmLab\SaleshandySmartleadPlanQuote\Quote;
+
+$o = getopt('', ['sends:', 'prospects:', 'api', 'webhooks', 'integrations', 'white-label', 'clients:', 'lead-emails:', 'lead-phones:', 'import:', 'months:', 'annual', 'json']);
+if (!isset($o['sends'])) {
+    fwrite(STDERR, "usage: plan-quote --sends N [--prospects N] [--api] [--webhooks] [--integrations] [--white-label] [--clients N] [--lead-emails N] [--lead-phones N] [--import N] [--months N] [--annual] [--json]\n");
+    exit(2);
+}
+try {
+    $q = Quote::quote([
+        'sends' => (int) $o['sends'], 'prospects' => (int) ($o['prospects'] ?? 0), 'api' => isset($o['api']), 'webhooks' => isset($o['webhooks']),
+        'integrations' => isset($o['integrations']), 'whiteLabel' => isset($o['white-label']), 'clients' => (int) ($o['clients'] ?? 0),
+        'leadEmails' => (int) ($o['lead-emails'] ?? 0), 'leadPhones' => (int) ($o['lead-phones'] ?? 0), 'import' => (int) ($o['import'] ?? 0),
+        'months' => (int) ($o['months'] ?? 1), 'annual' => isset($o['annual']),
+    ]);
+} catch (InvalidArgumentException $e) {
+    fwrite(STDERR, 'error: ' . $e->getMessage() . "\n");
+    exit(2);
+}
+echo isset($o['json']) ? json_encode($q, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n" : Quote::render($q);

@@ -1,0 +1,14 @@
+{
+  "name": "jaizendra-netizen/saleshandy-smartlead-plan-quote",
+  "description": "PHP CLI that picks the cheapest Saleshandy plan beside the cheapest Smartlead plan for your sends, prospects, API, webhooks, client workspaces and lead data, from the published rules on the OneGTMLab comparison page. No dependencies.",
+  "type": "project",
+  "license": "MIT",
+  "homepage": "https://www.onegtmlab.dev/tool-directory/compare/saleshandy-vs-smartlead",
+  "keywords": ["cold-email", "saleshandy", "smartlead", "pricing", "cli"],
+  "authors": [{ "name": "Jainendra Ojha", "email": "account@onegtmlab.dev", "homepage": "https://www.onegtmlab.dev" }],
+  "support": { "source": "https://github.com/jaizendra-netizen/saleshandy-smartlead-plan-quote" },
+  "require": { "php": ">=8.1" },
+  "autoload": { "psr-4": { "OneGtmLab\\SaleshandySmartleadPlanQuote\\": "src/" } },
+  "bin": ["bin/plan-quote"],
+  "scripts": { "test": "php tests/run.php" }
+}
